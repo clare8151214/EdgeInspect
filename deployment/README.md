@@ -92,6 +92,10 @@ python -m edgead.server --data data/mvtec-ad --device cpu --threads 4 \
 
 [產品檢查工具](../experiments/pi_registration/)提供白底瓶身自動置中、螺絲方向校正與局部放大，以及果汁瓶液體和標籤的搭配檢查。Pi 上的獨立入口是 `python -m experiments.pi_registration.predict`，以 `--mode` 選擇產品流程。當 `review=true` 時應重拍或轉人工複檢。此版本保留原看板流程，請先閱讀[實機誤報與漏檢結果](../results/pi-registration/)。
 
+### 在 Pi 試用 RQ3 局部記憶庫
+
+[單張檢測與裁切指引](../experiments/rq3/)使用獨立入口 `python -m experiments.rq3.predict`。依產品與容量選擇 `scores`（全畫面）、`foreground`（使用正常圖的前景範圍）或 `compact`（刪除前景搜尋範圍外的向量）。參考檔只適用於相符的料號、視角與骨幹。啟用前請核對[小瑕疵檢出、定位及正常品誤報](../results/rq3-small-defect/)，目前看板的預設行為維持原樣。
+
 ### 重跑 Pi 的壓縮比較
 
 在 Pi 4B 的 Linux 環境執行，使用 `vcgencmd` 記錄溫度與韌體旗標。每個 shot 以相同的 `bottle` 切分、83 張影像和三組 seed，輪替五個配置的量測順序。每張都從 PNG 解碼到熱圖輸出完成才停止端到端計時。熱圖雜湊涵蓋原尺寸，Pixel AUROC 另用 128×128 格點計算。每個 seed 完成後才發布該組結果。

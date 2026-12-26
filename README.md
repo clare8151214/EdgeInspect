@@ -79,6 +79,7 @@ python -m edgead.plot_results --pareto results/local/portable/pareto.json \
 - [實驗與部署報告](REPORT.md)
 - [四類 E1 共 108 組量測](results/e1-four-class/E1-runs.csv) · [E1 批次執行與核對工具](upstream/e1/)
 - [RQ1 的 1／2／4-shot 配對壓縮結果、原始數據與重跑方式](results/rq1-compression/)
+- [RQ3 螺絲與膠囊的小瑕疵保留實驗](results/rq3-small-defect/) · [固定預算的局部記憶庫、Pi 評估與單張推論](experiments/rq3/)
 - [Pi 與桌機 CPU 延遲及記憶體](results/e6-bottle-cpu/comparison.csv) · [Pi 壓縮量測及驗證程式](experiments/pi_compression/)
 - [ESP32-S3 獨立執行 PatchCore 的韌體與單張推論](firmware/patchcore_s3/) · [83 張瓶身板端實測](results/esp32s3-patchcore-bottle/) · [FP32 選點與 Pi 精度比較](results/esp32s3-patchcore-guided-bottle/)
 - [ESP32-S3 六層 SubspaceAD 韌體](firmware/subspace_s3/) · [瓶身壓縮比較](results/esp32s3-subspace-bottle/) · [INT8 Attention 與矩陣運算實測](results/esp32s3-subspace-bottle/attention/)
