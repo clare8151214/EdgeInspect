@@ -1,0 +1,60 @@
+{
+  "esp32s3_int8": {
+    "image_auroc": 0.9920634920634921,
+    "pixel_auroc_128": 0.9830275418858199,
+    "tp": 63,
+    "fp": 2
+  },
+  "desktop_int8_simulation": {
+    "image_auroc": 0.9920634920634921,
+    "pixel_auroc_128": 0.983027544514334,
+    "tp": 63,
+    "fp": 2
+  },
+  "pi_fp32": {
+    "image_auroc": 0.9896825396825397,
+    "pixel_auroc_128": 0.9831025863170793,
+    "threshold": 3.425416946411133
+  },
+  "images": 83,
+  "anomalies": 63,
+  "normals": 20,
+  "complete_test_set": true,
+  "decisions_matching_fp32": 83,
+  "decisions_matching_simulation": 83,
+  "patch_mae_vs_simulation": 2.4797833516623288e-06,
+  "patch_max_abs_error_vs_simulation": 1.8715858459472656e-05,
+  "inference_ms": {
+    "p50": 4834.031,
+    "p95": 4834.8204
+  },
+  "cnn_ms": {
+    "p50": 1250.451,
+    "p95": 1250.4660000000001
+  },
+  "head_ms": {
+    "p50": 3569.799,
+    "p95": 3570.5911
+  },
+  "serial_roundtrip_ms": {
+    "p50": 6500.0,
+    "p95": 6516.0
+  },
+  "free_psram_bytes_after_inference_min": 6545056,
+  "unused_normals_simulation": {
+    "fp32_alert": 19,
+    "original_alert": 14,
+    "guided_alert": 20,
+    "n": 197
+  },
+  "application": {
+    "bytes": 1568080,
+    "sha256": "f4b4657d574623decf31e0657e3e7a1db2147c55562bb58193ace7befe68e30e"
+  },
+  "backbone_on_device": {
+    "bytes": 2811872,
+    "sha256": "a15908c3f702ccd71df15a300a101b875d164256048f4a387210783404eace81"
+  },
+  "protocol": "protocol.json",
+  "board_test_images": 83
+}

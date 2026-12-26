@@ -48,17 +48,19 @@ def _fit_pca(values: np.ndarray, rank: int) -> tuple[np.ndarray, np.ndarray]:
     return mean.astype(np.float32), np.ascontiguousarray(basis, dtype=np.float32)
 
 
-def _coreset(values: np.ndarray, ratio: float, seed: int) -> np.ndarray:
+def _coreset(
+    values: np.ndarray, ratio: float, seed: int, selection_values: np.ndarray | None = None
+) -> np.ndarray:
     size = max(1, int(len(values) * ratio))
     if size == len(values):
         return values
 
     rng = np.random.default_rng(seed)
-    projected = values
-    if values.shape[1] > 128:
-        bound = 1 / np.sqrt(values.shape[1])
-        projection = rng.uniform(-bound, bound, (values.shape[1], 128)).astype(np.float32)
-        projected = values @ projection
+    projected = values if selection_values is None else selection_values
+    if projected.shape[1] > 128:
+        bound = 1 / np.sqrt(projected.shape[1])
+        projection = rng.uniform(-bound, bound, (projected.shape[1], 128)).astype(np.float32)
+        projected = projected @ projection
 
     # PatchCore's approximate greedy sampler starts with mean distance to
     # random anchor features, and then maintains a single distance per patch.
@@ -159,16 +161,27 @@ class Detector:
     def fit(self, images: Sequence[Image.Image]) -> Detector:
         return self.fit_features([self.extract(image) for image in images])
 
-    def fit_features(self, features: Sequence[PatchFeatures]) -> Detector:
+    def fit_features(
+        self, features: Sequence[PatchFeatures], *, coreset_guides: Sequence[PatchFeatures] | None = None
+    ) -> Detector:
+        """Optional aligned teacher features select positions in the deployed PatchCore feature grid."""
         if not features:
             raise ValueError("At least one normal training image is required")
+        guides = None
+        if coreset_guides is not None:
+            if self.method != "patchcore" or len(features) != len(coreset_guides):
+                raise ValueError("PatchCore requires one guide grid per normal feature grid")
+            if any(a.grid_shape != b.grid_shape or len(a.values) != len(b.values)
+                   for a, b in zip(features, coreset_guides)):
+                raise ValueError("Guide patch positions must match the deployed feature grids")
+            guides = np.concatenate([self._as_numpy(f.values) for f in coreset_guides], dtype=np.float32)
         values = np.concatenate([self._as_numpy(feature.values) for feature in features], dtype=np.float32)
         if self.method == "subspacead":
             mean, basis = _fit_pca(values, self.rank)
             self._reference = self._to_device(mean)
             self._basis = self._to_device(basis)
         else:
-            bank = _coreset(values, self.coreset, self.seed)
+            bank = _coreset(values, self.coreset, self.seed, guides)
             self._reference = self._to_device(bank)
             self._norms = self._to_device(np.einsum("ij,ij->i", bank, bank))
         return self

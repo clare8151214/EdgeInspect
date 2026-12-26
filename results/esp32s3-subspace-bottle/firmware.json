@@ -1,0 +1,14 @@
+{
+  "application": {
+    "bytes": 2819424,
+    "sha256": "38acb9612d7f15d54394acf963ced5f65da7b28fd039ff23d3e2f059f7fda2a5"
+  },
+  "weights_tail": {
+    "bytes": 3686400,
+    "sha256": "0bdc7c5594d5b4812af6e51745e497358e71244fb724b3199787c212da6877dd"
+  },
+  "model_front_embedded_in_application": {
+    "bytes": 2572816,
+    "sha256": "d163163e3586406a1a3250e7b50211f8f6e143c3848813a139a2c7ece27a87db"
+  }
+}

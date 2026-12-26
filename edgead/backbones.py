@@ -156,10 +156,13 @@ class TorchBackbone:
         return PatchFeatures(values, (side, side))
 
     def _cnn_features(self, tensor) -> PatchFeatures:
-        ops = self.torch.nn.functional
         stem, layer2, layer3 = self.model
         spatial2 = layer2(stem(tensor))
-        spatial3 = layer3(spatial2)
+        return self.pool_cnn_outputs(spatial2, layer3(spatial2))
+
+    def pool_cnn_outputs(self, spatial2, spatial3) -> PatchFeatures:
+        """Build the same patch grid from float or dequantized CNN outputs."""
+        ops = self.torch.nn.functional
         grid = tuple(spatial2.shape[-2:])
         embeddings = []
         for spatial in (spatial2, spatial3):

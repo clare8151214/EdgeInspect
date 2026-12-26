@@ -1,0 +1,195 @@
+{
+  "category": "juice_bottle",
+  "shots": 4,
+  "splits": {
+    "11": {
+      "fit": [
+        "083.png",
+        "224.png",
+        "127.png",
+        "148.png"
+      ],
+      "calibration": [
+        "238.png",
+        "229.png",
+        "120.png",
+        "251.png",
+        "069.png",
+        "333.png",
+        "166.png",
+        "059.png"
+      ]
+    },
+    "22": {
+      "fit": [
+        "314.png",
+        "045.png",
+        "000.png",
+        "126.png"
+      ],
+      "calibration": [
+        "087.png",
+        "300.png",
+        "173.png",
+        "313.png",
+        "290.png",
+        "283.png",
+        "230.png",
+        "143.png"
+      ]
+    },
+    "33": {
+      "fit": [
+        "260.png",
+        "183.png",
+        "095.png",
+        "246.png"
+      ],
+      "calibration": [
+        "147.png",
+        "180.png",
+        "053.png",
+        "316.png",
+        "079.png",
+        "215.png",
+        "097.png",
+        "126.png"
+      ]
+    }
+  },
+  "clean": {
+    "original_qk": {
+      "images": 330,
+      "defects": 236,
+      "normals": 94,
+      "tp": 236,
+      "fn": 0,
+      "fp": 94,
+      "tn": 0,
+      "image_auroc": 0.46344212044716915,
+      "threshold": 0.593110978603363,
+      "pixel_auroc_128": 0.7765721307565842
+    },
+    "target_11_fp32": {
+      "images": 330,
+      "defects": 236,
+      "normals": 94,
+      "tp": 40,
+      "fn": 196,
+      "fp": 11,
+      "tn": 83,
+      "image_auroc": 0.5586458708979445,
+      "threshold": 0.9829378724098206,
+      "pixel_auroc_128": 0.8405616208645953
+    },
+    "target_11_qk": {
+      "images": 330,
+      "defects": 236,
+      "normals": 94,
+      "tp": 37,
+      "fn": 199,
+      "fp": 11,
+      "tn": 83,
+      "image_auroc": 0.5579246303642265,
+      "threshold": 0.9829378724098206,
+      "pixel_auroc_128": 0.8405481570215927,
+      "decision_changes": 3
+    },
+    "target_22_fp32": {
+      "images": 330,
+      "defects": 236,
+      "normals": 94,
+      "tp": 69,
+      "fn": 167,
+      "fp": 10,
+      "tn": 84,
+      "image_auroc": 0.5869094843130184,
+      "threshold": 0.990605890750885,
+      "pixel_auroc_128": 0.8438938759919422
+    },
+    "target_22_qk": {
+      "images": 330,
+      "defects": 236,
+      "normals": 94,
+      "tp": 67,
+      "fn": 169,
+      "fp": 7,
+      "tn": 87,
+      "image_auroc": 0.5829426613775694,
+      "threshold": 0.990605890750885,
+      "pixel_auroc_128": 0.8438144629943695,
+      "decision_changes": 7
+    },
+    "target_33_fp32": {
+      "images": 330,
+      "defects": 236,
+      "normals": 94,
+      "tp": 45,
+      "fn": 191,
+      "fp": 4,
+      "tn": 90,
+      "image_auroc": 0.6266678687342229,
+      "threshold": 0.9783557653427124,
+      "pixel_auroc_128": 0.8397125229468769
+    },
+    "target_33_qk": {
+      "images": 330,
+      "defects": 236,
+      "normals": 94,
+      "tp": 44,
+      "fn": 192,
+      "fp": 4,
+      "tn": 90,
+      "image_auroc": 0.622475658131987,
+      "threshold": 0.9783557653427124,
+      "pixel_auroc_128": 0.8395780025949029,
+      "decision_changes": 1
+    }
+  },
+  "validation": {
+    "original_qk": {
+      "images": 54,
+      "defects": 0,
+      "normals": 54,
+      "tp": 0,
+      "fn": 0,
+      "fp": 54,
+      "tn": 0,
+      "image_auroc": null,
+      "threshold": 0.593110978603363
+    },
+    "target_11_qk": {
+      "images": 54,
+      "defects": 0,
+      "normals": 54,
+      "tp": 0,
+      "fn": 0,
+      "fp": 6,
+      "tn": 48,
+      "image_auroc": null,
+      "threshold": 0.9829378724098206
+    },
+    "target_22_qk": {
+      "images": 54,
+      "defects": 0,
+      "normals": 54,
+      "tp": 0,
+      "fn": 0,
+      "fp": 7,
+      "tn": 47,
+      "image_auroc": null,
+      "threshold": 0.990605890750885
+    },
+    "target_33_qk": {
+      "images": 54,
+      "defects": 0,
+      "normals": 54,
+      "tp": 0,
+      "fn": 0,
+      "fp": 5,
+      "tn": 49,
+      "image_auroc": null,
+      "threshold": 0.9783557653427124
+    }
+  }
+}

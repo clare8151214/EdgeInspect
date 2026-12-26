@@ -1,0 +1,110 @@
+{
+  "11": {
+    "fit": [
+      "train/good/083.png",
+      "train/good/224.png",
+      "train/good/127.png",
+      "train/good/148.png"
+    ],
+    "calibration": [
+      "train/good/238.png",
+      "train/good/229.png",
+      "train/good/120.png",
+      "train/good/251.png",
+      "train/good/069.png",
+      "train/good/333.png",
+      "train/good/166.png",
+      "train/good/059.png"
+    ],
+    "fit16": [
+      "train/good/083.png",
+      "train/good/224.png",
+      "train/good/127.png",
+      "train/good/148.png",
+      "train/good/278.png",
+      "train/good/265.png",
+      "train/good/272.png",
+      "train/good/145.png",
+      "train/good/106.png",
+      "train/good/029.png",
+      "train/good/128.png",
+      "train/good/159.png",
+      "train/good/328.png",
+      "train/good/321.png",
+      "train/good/036.png",
+      "train/good/091.png"
+    ]
+  },
+  "22": {
+    "fit": [
+      "train/good/314.png",
+      "train/good/045.png",
+      "train/good/000.png",
+      "train/good/126.png"
+    ],
+    "calibration": [
+      "train/good/087.png",
+      "train/good/300.png",
+      "train/good/173.png",
+      "train/good/313.png",
+      "train/good/290.png",
+      "train/good/283.png",
+      "train/good/230.png",
+      "train/good/143.png"
+    ],
+    "fit16": [
+      "train/good/314.png",
+      "train/good/045.png",
+      "train/good/000.png",
+      "train/good/126.png",
+      "train/good/177.png",
+      "train/good/151.png",
+      "train/good/279.png",
+      "train/good/046.png",
+      "train/good/152.png",
+      "train/good/295.png",
+      "train/good/166.png",
+      "train/good/280.png",
+      "train/good/111.png",
+      "train/good/271.png",
+      "train/good/075.png",
+      "train/good/089.png"
+    ]
+  },
+  "33": {
+    "fit": [
+      "train/good/260.png",
+      "train/good/183.png",
+      "train/good/095.png",
+      "train/good/246.png"
+    ],
+    "calibration": [
+      "train/good/147.png",
+      "train/good/180.png",
+      "train/good/053.png",
+      "train/good/316.png",
+      "train/good/079.png",
+      "train/good/215.png",
+      "train/good/097.png",
+      "train/good/126.png"
+    ],
+    "fit16": [
+      "train/good/260.png",
+      "train/good/183.png",
+      "train/good/095.png",
+      "train/good/246.png",
+      "train/good/109.png",
+      "train/good/234.png",
+      "train/good/235.png",
+      "train/good/194.png",
+      "train/good/275.png",
+      "train/good/120.png",
+      "train/good/131.png",
+      "train/good/033.png",
+      "train/good/087.png",
+      "train/good/258.png",
+      "train/good/216.png",
+      "train/good/312.png"
+    ]
+  }
+}

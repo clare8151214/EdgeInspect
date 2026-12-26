@@ -164,6 +164,48 @@ Pi 連續量測的最高採樣溫度為 84.2°C，韌體曾回報限頻。結果
 
 1-shot 的 seed 33 曾於計時途中暫停，表內採用從暖機到最後一張均連續執行的重測結果。延遲取同一 shot 內的配對配置作比較，各次板溫與韌體旗標收錄於原始 JSON。[三種 shot 的 15 個配置結果](results/rq1-compression/pi-bottle-comparison.csv) · [1-shot 逐張驗證](results/rq1-compression/pi-bottle-shot-1/validation.csv) · [2-shot 逐張驗證](results/pi-compression-bottle/validation.csv) · [4-shot 逐張驗證](results/rq1-compression/pi-bottle-shot-4/validation.csv)
 
+## ESP32-S3 獨立推論
+
+在 16 MiB Flash、8 MiB PSRAM 的 ESP32-S3 上部署 INT8 ResNet18 與 PatchCore，完成瓶身 4-shot、seed 11、224 px 的 83 張實機測試。模型在板上產生 28×28 瑕疵圖、異常分數與 PASS／FAIL，電腦透過 USB 傳送 RGB 影像。板端推論 P50 為 4.834 秒，含串列傳輸往返為 6.500 秒。Image AUROC 為 99.29%，Pixel AUROC 為 98.27%。在固定門檻下，63 張瑕疵檢出 62 張，20 張正常誤報 2 張。相同切分的 Pi FP32 基準檢出 63 張、誤報 2 張。[逐張結果與精度對照](results/esp32s3-patchcore-bottle/) · [韌體及單張推論方式](firmware/patchcore_s3/)
+
+在相同的 4-shot、seed 11 切分，改由 FP32 骨幹選出記憶庫代表位置，再使用這些位置的 INT8 骨幹特徵。新版 ESP32-S3 實機 83/83 張 PASS／FAIL 與 Pi 相同，兩者都檢出 63/63 張瑕疵、誤報 2/20 張正常品。新版 Pixel AUROC 為 98.303%，Pi 為 98.310%，ESP32 板端 P50 仍為 4.83 秒。其他切分的誤報數有差異。[新版韌體精度、逐張判定與跨 seed 對照](results/esp32s3-patchcore-guided-bottle/)
+
+同板亦完成六層 SubspaceAD／DINOv2 Small 的 4-bit 實機試跑。保留 224 px、全部 FFN 通道及 PCA rank 64，模型與 PCA 共 5.97 MiB。五張板端驗證（含一張刻意選取的桌機誤報案例）與桌機量化模型的判定全部一致。雙核心加速後，五張配對的板端推論 P50 從 40.95 秒降至 9.53 秒，USB 往返 P50 從 42.59 秒降至 11.17 秒，五張分數與原始熱圖逐張相同。[配對實測](results/esp32s3-subspace-bottle/optimized/timings.csv) · [重啟後複測](results/esp32s3-subspace-bottle/optimized/restart.csv)
+
+瓶身 4-shot、seed 11 的 83 張桌機對照中，FP32 與未剪枝 W4 均檢出 63/63 張瑕疵，正常誤報分別為 1/20、2/20，Pixel AUROC 分別為 98.62%、98.07%。同切分再保留 75% 或 50% FFN 通道，各自校準後分別檢出 55/63 與 43/63。[實機熱圖、範圍與壓縮數據](results/esp32s3-subspace-bottle/) · [韌體與匯出方式](firmware/subspace_s3/)
+
+### ESP32-S3 矩陣與 Attention 加速
+
+相同五張瓶身由 9.533 秒起算，連續整數內積與量化運算優化後降到 7.916 秒。再把 GELU 併入 FFN 下投影的輸入量化，預設 FP32 Attention 的中位數為 6.500 秒，五張分數與 1,280 個原始熱圖值均與舊版相同。
+
+使用 INT8 計算 Q × Kᵀ、維持 FP32 加權求和並加速 Softmax，五張中位數為 4.964 秒，含 USB 傳輸為 6.609 秒。直接量化兩次 Attention 乘法可降至 4.741 秒，但額外測試的正常圖 `good/016.png` 被誤報。補償捨入誤差後判定恢復正常，五張中位數為 4.986 秒。[原始數據與對照條件](results/esp32s3-subspace-bottle/attention/)
+
+QK 模式另跑完瓶身 4-shot、seed 11 的 [83 張實機測試](results/esp32s3-subspace-bottle/attention/qk-full/images.csv)。推論 P50 為 4.974 秒、P95 為 4.987 秒，含 USB 往返 P50 為 6.610 秒。檢出 63/63 張瑕疵，正常誤報 2/20，Image AUROC 為 100%，128×128 Pixel AUROC 為 98.09%。逐張判定與桌機 W4A8、FP32 Attention 對照一致，熱圖數值有差異。
+
+### 跨資料集與拍攝條件驗證
+
+以相同瓶身設定直接測試 MVTec LOCO AD 果汁瓶，桌機將 330 張全判為異常，ESP32-S3 抽驗的 4 張正常圖也全誤報。只用新場景正常圖重建 PCA 與門檻後，三組 seed 的桌機 QK 影像 AUROC 平均為 58.78%，與使用 FP32 Attention 的 59.07% 接近。原場景亮度提高 20% 時，桌機正常誤報從 2/20 增至 4/20，額外兩張在實機也誤報。[五類、亮度、模糊及板端驗證結果](results/esp32s3-subspace-validation/)
+
+### RTX 5060 與 Pi 4B 跨產品對照
+
+同一套六層 DINOv2 Small、224 px、FP32、rank 64 模型，在 RTX 5060 與 Pi 4B 上共比對 3,942 次，逐張判定一致。這些配對包含 820 張不同的測試圖、多組正常樣本切分、輸入變化及額外正常圖。原瓶身 20 張正常品中，原圖誤報 1 張，調亮 20% 後誤報 3 張，模糊後誤報 7 張。RTX 5060 上的 Giant 336 在這三種條件均誤報 1 張。
+
+沿用原瓶身 PCA 與校準門檻時，三個版本都將 330 張 LOCO 果汁瓶判成異常，包括全部 94 張正常品。改用果汁瓶的 4 張正常品擬合 PCA、另 8 張正常品校準後，三組 seed 的平均影像 AUROC 為 Small 58.73%、Giant 336 70.58%。Giant 各組在 236 張異常圖中分別檢出 177、17、159 張。部署前須分產品檢查不同正常樣本切分下的誤報與漏檢。[逐組實測與限制](results/transfer-fp32/) · [果汁瓶門檻互動圖](results/transfer-fp32/threshold.html)
+
+### Pi 4B 上的正常樣本增強與門檻校準
+
+保留六層 DINOv2 Small、FP32、224 px 與 rank 64。每項產品用 4 張正常圖建立 PCA，另取 8 張校準。原瓶身將亮度與模糊變化加入擬合及校準後，三組 seed 的平均誤報率在調亮 20% 時從 36.7% 降至 15.0%，模糊時從 60.0% 降至 35.0%。在原圖、調亮、調暗、模糊、偏暖色和位移六種條件下，每組都檢出 63/63 張瑕疵。位移後仍有 41.7% 誤報。這些測試共用 83 張原圖，額外的校準策略是在看過第一輪結果後才評估的，需要用新拍的樣本複驗。
+
+金屬螺帽採用增強擬合後，平均檢出率從 92.11% 降到 91.40%，誤報率反而上升。果汁瓶的增強擬合搭配 L2 正規化將影像 AUROC 從 58.73% 提高到 63.55%，但門檻下的檢出率只有 18.64%。因此保留每個產品的獨立參考檔，仍需逐產品驗收。[五類成績與驗證範圍](results/pi-robustness/) · [互動條件比較](results/pi-robustness/conditions.html) · [Pi 操作指引](experiments/pi_robustness/)
+
+### Pi 4B 影像自動對齊與產品檢查
+
+保持瓶身模型、PCA 與判定門檻不變，先以輪廓中點估計位移，將瓶身移回畫面中心。20 張正常品右移 5 px、下移 3 px 時，三組 seed 的平均誤報率從 41.67% 降至 8.33%，每組仍檢出全部 63 張瑕疵。混用八種位移時，誤報率從 30.00% 降到 8.33%。Pi 上對齊耗時中位數為 4.25 ms。固定平移又調亮 20% 時，誤報率從 55.00% 降至 11.67%，固定平移搭配模糊則從 65.00% 降至 31.67%。[互動比較每張正常圖的判定](results/pi-registration/compare.html)
+
+此次使用數位平移，實際換相機及拍攝角度仍待驗證。
+
+螺絲經方向校正、局部放大與區域特徵比對後，小瑕疵平均檢出率由 4.69% 提高至 34.38%，誤報率由 2.44% 升至 7.32%。果汁瓶只看邏輯異常時，原 PCA 檢出率為 9.39%，使用相同 4 張範例與 8 張校準圖檢查液體與標籤的搭配可達 39.20%。另用 16 張範例與 64 張校準圖的探索性測試達 88.26%，仍有液位異常漏檢。[分組數據與限制](results/pi-registration/) · [重現指引](experiments/pi_registration/)
+
 ## 板端實驗與展示
 
 提供 Pi 4B 與 Jetson Thor 共用 E6 部署與量測腳本、ESP32 接線和韌體。ESP32 Dev Module 的交叉編譯通過，Arduino CLI 1.3.1 與 Espressif core 2.0.17 下使用 264,385 bytes 程式空間，靜態全域資料 21,424 bytes。以 Linux 虛擬序列埠驗證了觸發、PASS／FAIL 回覆及看板可讀取的檢測結果。Pi 4B 的 CPU 量測見上節。Jetson Thor 對照、實際相機擷取與警示燈仍待實機驗證。 [板端部署與驗收](deployment/README.md) · [ESP32 燒錄與接線](firmware/README.md)

@@ -43,6 +43,14 @@ python -m edgead.report \
 
 Thor 的高解析度與較大骨幹可另外執行 E5。分析時保留配置及裝置欄位。Torch CUDA 配置若無法啟動，記錄問題後先修正 JetPack 依賴再量測。兩塊板的效能數字需取自上述實機流程。
 
+## 在 ESP32-S3 上執行 PatchCore
+
+已在 16 MiB Flash、8 MiB PSRAM 的 ESP32-S3 上以 USB 傳入 224×224 RGB。板上自行提取 ResNet18 特徵、搜尋瓶身記憶庫，並回傳分數、判定及 28×28 瑕疵圖。此應用程式使用自己的串列協定。下節的感測器與警示燈示範使用另一份韌體。[單張推論與模型匯出](../firmware/patchcore_s3/) · [實機測試範圍與計時](../results/esp32s3-patchcore-bottle/)
+
+## 在 ESP32-S3 上執行六層 SubspaceAD
+
+同一台 ESP32-S3 也可從 USB 收取 224×224 RGB，執行 DINOv2 Small 前六層、rank-64 PCA、熱圖評分與 PASS／FAIL。六層線性投影採用 4-bit 權重，板端輸出 16×16 瑕疵分數圖。此韌體與 PatchCore 各有對應的序列測試工具。[模型與串列推論](../firmware/subspace_s3/) · [瓶身實測與剪枝比較](../results/esp32s3-subspace-bottle/)
+
 ## 串接相機與 ESP32
 
 在實際執行推論的板子上安裝專案的邊緣選用套件 `python -m pip install -r requirements-edge.txt`，依 [韌體說明](../firmware/README.md) 燒錄並接上 ESP32。以下 Raspberry Pi 範例使用第一台相機與 `/dev/ttyUSB0`，Thor 將 `--device` 改為 `cuda`。
@@ -75,6 +83,14 @@ python -m edgead.export_prefix \
 python -m edgead.server --data data/mvtec-ad --device cpu --threads 4 \
   --resolution 224 --rank 64 --subspace-backbone dinov2-small-6block
 ```
+
+### 在 Pi 依產品載入 PCA 和門檻
+
+[Pi 產品參考檔工具](../experiments/pi_robustness/)從每個產品的訓練正常圖抽取 4 張擬合、8 張校準，存為獨立的 `.npz` 檔。單張推論用 `--category` 指定產品、`--reference` 選檔。讀檔時會核對產品與六層權重 SHA-256。這條命令列流程獨立於上方的看板。不同策略對各產品影響不同，選用前請查閱[逐類別的誤報、漏檢及拍攝條件實測](../results/pi-robustness/)。
+
+### 在 Pi 測試影像對齊
+
+[產品檢查工具](../experiments/pi_registration/)提供白底瓶身自動置中、螺絲方向校正與局部放大，以及果汁瓶液體和標籤的搭配檢查。Pi 上的獨立入口是 `python -m experiments.pi_registration.predict`，以 `--mode` 選擇產品流程。當 `review=true` 時應重拍或轉人工複檢。此版本保留原看板流程，請先閱讀[實機誤報與漏檢結果](../results/pi-registration/)。
 
 ### 重跑 Pi 的壓縮比較
 

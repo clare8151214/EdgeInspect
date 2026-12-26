@@ -1,0 +1,150 @@
+{
+  "arch": "aarch64",
+  "torch": "2.8.0+cpu",
+  "dtype": "torch.float32",
+  "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+  "category": "juice_bottle",
+  "splits": {
+    "11": {
+      "fit": [
+        "train/good/083.png",
+        "train/good/224.png",
+        "train/good/127.png",
+        "train/good/148.png"
+      ],
+      "calibration": [
+        "train/good/238.png",
+        "train/good/229.png",
+        "train/good/120.png",
+        "train/good/251.png",
+        "train/good/069.png",
+        "train/good/333.png",
+        "train/good/166.png",
+        "train/good/059.png"
+      ]
+    },
+    "22": {
+      "fit": [
+        "train/good/314.png",
+        "train/good/045.png",
+        "train/good/000.png",
+        "train/good/126.png"
+      ],
+      "calibration": [
+        "train/good/087.png",
+        "train/good/300.png",
+        "train/good/173.png",
+        "train/good/313.png",
+        "train/good/290.png",
+        "train/good/283.png",
+        "train/good/230.png",
+        "train/good/143.png"
+      ]
+    },
+    "33": {
+      "fit": [
+        "train/good/260.png",
+        "train/good/183.png",
+        "train/good/095.png",
+        "train/good/246.png"
+      ],
+      "calibration": [
+        "train/good/147.png",
+        "train/good/180.png",
+        "train/good/053.png",
+        "train/good/316.png",
+        "train/good/079.png",
+        "train/good/215.png",
+        "train/good/097.png",
+        "train/good/126.png"
+      ]
+    }
+  },
+  "sampled_temp_c": [
+    76.932,
+    80.828,
+    81.315,
+    83.263,
+    81.802,
+    81.315,
+    82.776,
+    82.776,
+    82.289,
+    82.776
+  ],
+  "inputs_sha256": "8ddc00201fb51ad363430fe1e7a6077ae3cb0f98cfd7faf929718971a2d307cf",
+  "heads": [
+    {
+      "recipe": "baseline",
+      "seed": 11,
+      "threshold": 0.8963313698768616,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "augment",
+      "seed": 11,
+      "threshold": 0.8890751004219055,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "unit",
+      "seed": 11,
+      "threshold": 0.21572382748126984,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "augment_unit",
+      "seed": 11,
+      "threshold": 0.21535326540470123,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "baseline",
+      "seed": 22,
+      "threshold": 0.9862704277038574,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "augment",
+      "seed": 22,
+      "threshold": 0.9785042405128479,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "unit",
+      "seed": 22,
+      "threshold": 0.23619475960731506,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "augment_unit",
+      "seed": 22,
+      "threshold": 0.23472212255001068,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "baseline",
+      "seed": 33,
+      "threshold": 0.9201695322990417,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "augment",
+      "seed": 33,
+      "threshold": 0.9028711318969727,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "unit",
+      "seed": 33,
+      "threshold": 0.2337542325258255,
+      "feature_bytes": 99840
+    },
+    {
+      "recipe": "augment_unit",
+      "seed": 33,
+      "threshold": 0.23174500465393066,
+      "feature_bytes": 99840
+    }
+  ]
+}

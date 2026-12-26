@@ -1,0 +1,41 @@
+{
+  "esp32s3_int8": {
+    "image_auroc": 0.9928571428571429,
+    "pixel_auroc_128": 0.9826791799155826,
+    "tp": 62,
+    "fp": 2
+  },
+  "desktop_int8_simulation": {
+    "image_auroc": 0.9928571428571429,
+    "pixel_auroc_128": 0.9826791786013256,
+    "tp": 62,
+    "fp": 2
+  },
+  "pi_fp32": {
+    "image_auroc": 0.9896825396825397,
+    "pixel_auroc_128": 0.9831025863170793,
+    "threshold": 3.425416946411133
+  },
+  "images": 83,
+  "decisions_matching_fp32": 82,
+  "decisions_matching_simulation": 83,
+  "patch_mae_vs_simulation": 2.4783086224400554e-06,
+  "patch_max_abs_error_vs_simulation": 1.7881393432617188e-05,
+  "inference_ms": {
+    "p50": 4833.731,
+    "p95": 4834.115199999999
+  },
+  "cnn_ms": {
+    "p50": 1250.451,
+    "p95": 1250.4629
+  },
+  "head_ms": {
+    "p50": 3569.503,
+    "p95": 3569.9015
+  },
+  "serial_roundtrip_ms": {
+    "p50": 6500.0,
+    "p95": 6515.0
+  },
+  "free_psram_bytes_after_inference_min": 6545056
+}

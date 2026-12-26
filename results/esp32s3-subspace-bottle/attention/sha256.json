@@ -1,0 +1,46 @@
+{
+  "optimized.bin": {
+    "bytes": 2821536,
+    "sha256": "e49e88de9847d2cf9a79f5adf79ed4fa275ad27d1a900ec6ed99a6204a25bef4"
+  },
+  "ref8.bin": {
+    "bytes": 2822416,
+    "sha256": "3475153cba03c3c52cd66be623d3dd1af499f4227a41c95a81430a6f0430d6a8"
+  },
+  "mat8.bin": {
+    "bytes": 2822672,
+    "sha256": "f921fec651cb645ac5a49f924fe49449827f356e90f8670e9d2c0de31dc69291"
+  },
+  "opt8.bin": {
+    "bytes": 2825616,
+    "sha256": "31f6cc14a2d2f1cf6d8d1e293803388acf65cdd786c19a8314330e844a0882bf"
+  },
+  "int8fused.bin": {
+    "bytes": 2826144,
+    "sha256": "f6f4c37c350469a41ec6e68cd7d47809de0aefbce0ff2a836be1d88b61ca49b3"
+  },
+  "attnfast.bin": {
+    "bytes": 2826016,
+    "sha256": "44310c80fe6620192e3d823e2c03586ff0b166be76b07d1d5be5dc8312804a22"
+  },
+  "w4_front.bin": {
+    "bytes": 2572816,
+    "sha256": "d163163e3586406a1a3250e7b50211f8f6e143c3848813a139a2c7ece27a87db"
+  },
+  "w4_tail.bin": {
+    "bytes": 3686400,
+    "sha256": "0bdc7c5594d5b4812af6e51745e497358e71244fb724b3199787c212da6877dd"
+  },
+  "firmware/subspace_s3/main/main.cpp": {
+    "bytes": 27543,
+    "sha256": "5f52a65a58a26f74523e837435f1196101230f51968e135a5889ed4413115e0a"
+  },
+  "firmware/subspace_s3/main/CMakeLists.txt": {
+    "bytes": 277,
+    "sha256": "e4b1779d956edfc9fe9486ac1ab40a49ac256aed934e0af42f1b162eba428277"
+  },
+  "firmware/subspace_s3/main/dot.S": {
+    "bytes": 3609,
+    "sha256": "36b21a9b86a2d245e1d05909ee653b86c03c5048ccb04986049974db752dc854"
+  }
+}

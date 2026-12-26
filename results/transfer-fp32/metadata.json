@@ -1,0 +1,990 @@
+{
+  "bottle": {
+    "gpu": {
+      "arch": "x86_64",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "numpy": "1.26.4",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "NVIDIA GeForce RTX 5060",
+      "category": "bottle",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/193.png",
+            "train/good/182.png",
+            "train/good/123.png",
+            "train/good/083.png"
+          ],
+          "calibration": [
+            "train/good/156.png",
+            "train/good/174.png",
+            "train/good/192.png",
+            "train/good/062.png",
+            "train/good/181.png",
+            "train/good/160.png",
+            "train/good/074.png",
+            "train/good/106.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/091.png",
+            "train/good/159.png",
+            "train/good/024.png",
+            "train/good/040.png"
+          ],
+          "calibration": [
+            "train/good/208.png",
+            "train/good/083.png",
+            "train/good/063.png",
+            "train/good/099.png",
+            "train/good/189.png",
+            "train/good/048.png",
+            "train/good/075.png",
+            "train/good/128.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/081.png",
+            "train/good/174.png",
+            "train/good/040.png",
+            "train/good/207.png"
+          ],
+          "calibration": [
+            "train/good/002.png",
+            "train/good/139.png",
+            "train/good/198.png",
+            "train/good/136.png",
+            "train/good/204.png",
+            "train/good/190.png",
+            "train/good/031.png",
+            "train/good/080.png"
+          ]
+        }
+      },
+      "inputs_sha256": "c1afd869257a4c1382139f5e4328929446e888c0cdf2d381e6f8b0d0a414139b",
+      "thresholds": {
+        "target_11": 0.5230042934417725,
+        "target_22": 0.4768684506416321,
+        "target_33": 0.4517431855201721,
+        "original": 0.5230042934417725
+      },
+      "sampled_temp_c": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "pi": {
+      "arch": "aarch64",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "numpy": "2.4.6",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "aarch64",
+      "category": "bottle",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/193.png",
+            "train/good/182.png",
+            "train/good/123.png",
+            "train/good/083.png"
+          ],
+          "calibration": [
+            "train/good/156.png",
+            "train/good/174.png",
+            "train/good/192.png",
+            "train/good/062.png",
+            "train/good/181.png",
+            "train/good/160.png",
+            "train/good/074.png",
+            "train/good/106.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/091.png",
+            "train/good/159.png",
+            "train/good/024.png",
+            "train/good/040.png"
+          ],
+          "calibration": [
+            "train/good/208.png",
+            "train/good/083.png",
+            "train/good/063.png",
+            "train/good/099.png",
+            "train/good/189.png",
+            "train/good/048.png",
+            "train/good/075.png",
+            "train/good/128.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/081.png",
+            "train/good/174.png",
+            "train/good/040.png",
+            "train/good/207.png"
+          ],
+          "calibration": [
+            "train/good/002.png",
+            "train/good/139.png",
+            "train/good/198.png",
+            "train/good/136.png",
+            "train/good/204.png",
+            "train/good/190.png",
+            "train/good/031.png",
+            "train/good/080.png"
+          ]
+        }
+      },
+      "inputs_sha256": "c1afd869257a4c1382139f5e4328929446e888c0cdf2d381e6f8b0d0a414139b",
+      "thresholds": {
+        "target_11": 0.5230048894882202,
+        "target_22": 0.4768679141998291,
+        "target_33": 0.45174330472946167,
+        "original": 0.5230048894882202
+      },
+      "sampled_temp_c": [
+        60.374,
+        65.731,
+        68.653,
+        71.575,
+        74.01,
+        74.497,
+        74.984,
+        75.958,
+        78.393,
+        78.393,
+        79.854
+      ]
+    },
+    "giant336": {
+      "model_sha256": "c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051",
+      "backend": "NVIDIA GeForce RTX 5060",
+      "torch": "2.11.0+cu128",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "resolution": 336,
+      "source_seed": 11,
+      "category": "bottle",
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/193.png",
+            "train/good/182.png",
+            "train/good/123.png",
+            "train/good/083.png"
+          ],
+          "calibration": [
+            "train/good/156.png",
+            "train/good/174.png",
+            "train/good/192.png",
+            "train/good/062.png",
+            "train/good/181.png",
+            "train/good/160.png",
+            "train/good/074.png",
+            "train/good/106.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/091.png",
+            "train/good/159.png",
+            "train/good/024.png",
+            "train/good/040.png"
+          ],
+          "calibration": [
+            "train/good/208.png",
+            "train/good/083.png",
+            "train/good/063.png",
+            "train/good/099.png",
+            "train/good/189.png",
+            "train/good/048.png",
+            "train/good/075.png",
+            "train/good/128.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/081.png",
+            "train/good/174.png",
+            "train/good/040.png",
+            "train/good/207.png"
+          ],
+          "calibration": [
+            "train/good/002.png",
+            "train/good/139.png",
+            "train/good/198.png",
+            "train/good/136.png",
+            "train/good/204.png",
+            "train/good/190.png",
+            "train/good/031.png",
+            "train/good/080.png"
+          ]
+        }
+      },
+      "thresholds": {
+        "original": 25.663984298706055
+      },
+      "pca_ranks": {
+        "original": 880
+      }
+    }
+  },
+  "juice_bottle": {
+    "gpu": {
+      "arch": "x86_64",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "numpy": "1.26.4",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "NVIDIA GeForce RTX 5060",
+      "category": "juice_bottle",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/083.png",
+            "train/good/224.png",
+            "train/good/127.png",
+            "train/good/148.png"
+          ],
+          "calibration": [
+            "train/good/238.png",
+            "train/good/229.png",
+            "train/good/120.png",
+            "train/good/251.png",
+            "train/good/069.png",
+            "train/good/333.png",
+            "train/good/166.png",
+            "train/good/059.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/314.png",
+            "train/good/045.png",
+            "train/good/000.png",
+            "train/good/126.png"
+          ],
+          "calibration": [
+            "train/good/087.png",
+            "train/good/300.png",
+            "train/good/173.png",
+            "train/good/313.png",
+            "train/good/290.png",
+            "train/good/283.png",
+            "train/good/230.png",
+            "train/good/143.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/260.png",
+            "train/good/183.png",
+            "train/good/095.png",
+            "train/good/246.png"
+          ],
+          "calibration": [
+            "train/good/147.png",
+            "train/good/180.png",
+            "train/good/053.png",
+            "train/good/316.png",
+            "train/good/079.png",
+            "train/good/215.png",
+            "train/good/097.png",
+            "train/good/126.png"
+          ]
+        }
+      },
+      "inputs_sha256": "8ddc00201fb51ad363430fe1e7a6077ae3cb0f98cfd7faf929718971a2d307cf",
+      "thresholds": {
+        "target_11": 0.8963329792022705,
+        "target_22": 0.986271858215332,
+        "target_33": 0.920168936252594,
+        "original": 0.5230042934417725
+      },
+      "sampled_temp_c": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "pi": {
+      "arch": "aarch64",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "numpy": "2.4.6",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "aarch64",
+      "category": "juice_bottle",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/083.png",
+            "train/good/224.png",
+            "train/good/127.png",
+            "train/good/148.png"
+          ],
+          "calibration": [
+            "train/good/238.png",
+            "train/good/229.png",
+            "train/good/120.png",
+            "train/good/251.png",
+            "train/good/069.png",
+            "train/good/333.png",
+            "train/good/166.png",
+            "train/good/059.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/314.png",
+            "train/good/045.png",
+            "train/good/000.png",
+            "train/good/126.png"
+          ],
+          "calibration": [
+            "train/good/087.png",
+            "train/good/300.png",
+            "train/good/173.png",
+            "train/good/313.png",
+            "train/good/290.png",
+            "train/good/283.png",
+            "train/good/230.png",
+            "train/good/143.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/260.png",
+            "train/good/183.png",
+            "train/good/095.png",
+            "train/good/246.png"
+          ],
+          "calibration": [
+            "train/good/147.png",
+            "train/good/180.png",
+            "train/good/053.png",
+            "train/good/316.png",
+            "train/good/079.png",
+            "train/good/215.png",
+            "train/good/097.png",
+            "train/good/126.png"
+          ]
+        }
+      },
+      "inputs_sha256": "8ddc00201fb51ad363430fe1e7a6077ae3cb0f98cfd7faf929718971a2d307cf",
+      "thresholds": {
+        "target_11": 0.8963313698768616,
+        "target_22": 0.9862704277038574,
+        "target_33": 0.9201695322990417,
+        "original": 0.5230048894882202
+      },
+      "sampled_temp_c": [
+        81.315,
+        80.341,
+        80.828,
+        79.854,
+        81.802,
+        82.289,
+        81.802,
+        82.289
+      ]
+    },
+    "giant336": {
+      "model_sha256": "c03832d44691e99b62ae28c4dfa2f134853a3614b3756c94f525109cce5a5051",
+      "backend": "NVIDIA GeForce RTX 5060",
+      "torch": "2.11.0+cu128",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "resolution": 336,
+      "source_seed": 11,
+      "category": "juice_bottle",
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/083.png",
+            "train/good/224.png",
+            "train/good/127.png",
+            "train/good/148.png"
+          ],
+          "calibration": [
+            "train/good/238.png",
+            "train/good/229.png",
+            "train/good/120.png",
+            "train/good/251.png",
+            "train/good/069.png",
+            "train/good/333.png",
+            "train/good/166.png",
+            "train/good/059.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/314.png",
+            "train/good/045.png",
+            "train/good/000.png",
+            "train/good/126.png"
+          ],
+          "calibration": [
+            "train/good/087.png",
+            "train/good/300.png",
+            "train/good/173.png",
+            "train/good/313.png",
+            "train/good/290.png",
+            "train/good/283.png",
+            "train/good/230.png",
+            "train/good/143.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/260.png",
+            "train/good/183.png",
+            "train/good/095.png",
+            "train/good/246.png"
+          ],
+          "calibration": [
+            "train/good/147.png",
+            "train/good/180.png",
+            "train/good/053.png",
+            "train/good/316.png",
+            "train/good/079.png",
+            "train/good/215.png",
+            "train/good/097.png",
+            "train/good/126.png"
+          ]
+        }
+      },
+      "thresholds": {
+        "original": 25.663984298706055,
+        "target_11": 15.523469924926758,
+        "target_22": 46.86146545410156,
+        "target_33": 16.310688018798828
+      },
+      "pca_ranks": {
+        "original": 880,
+        "target_11": 1017,
+        "target_22": 1001,
+        "target_33": 1019
+      }
+    }
+  },
+  "metal_nut": {
+    "gpu": {
+      "arch": "x86_64",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "numpy": "1.26.4",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "NVIDIA GeForce RTX 5060",
+      "category": "metal_nut",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/069.png",
+            "train/good/183.png",
+            "train/good/162.png",
+            "train/good/192.png"
+          ],
+          "calibration": [
+            "train/good/169.png",
+            "train/good/030.png",
+            "train/good/038.png",
+            "train/good/146.png",
+            "train/good/071.png",
+            "train/good/080.png",
+            "train/good/199.png",
+            "train/good/116.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/007.png",
+            "train/good/002.png",
+            "train/good/191.png",
+            "train/good/092.png"
+          ],
+          "calibration": [
+            "train/good/040.png",
+            "train/good/089.png",
+            "train/good/035.png",
+            "train/good/115.png",
+            "train/good/217.png",
+            "train/good/125.png",
+            "train/good/030.png",
+            "train/good/213.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/195.png",
+            "train/good/114.png",
+            "train/good/183.png",
+            "train/good/002.png"
+          ],
+          "calibration": [
+            "train/good/212.png",
+            "train/good/098.png",
+            "train/good/130.png",
+            "train/good/079.png",
+            "train/good/060.png",
+            "train/good/075.png",
+            "train/good/094.png",
+            "train/good/093.png"
+          ]
+        }
+      },
+      "inputs_sha256": "e63e9ded82a463b40b1494a06042b2637874fda711feded6d4eb4ceed560c8f5",
+      "thresholds": {
+        "target_11": 0.5714351534843445,
+        "target_22": 0.5660070180892944,
+        "target_33": 0.6656792759895325,
+        "original": 0.5230042934417725
+      },
+      "sampled_temp_c": [
+        null,
+        null,
+        null
+      ]
+    },
+    "pi": {
+      "arch": "aarch64",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "numpy": "2.4.6",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "aarch64",
+      "category": "metal_nut",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/069.png",
+            "train/good/183.png",
+            "train/good/162.png",
+            "train/good/192.png"
+          ],
+          "calibration": [
+            "train/good/169.png",
+            "train/good/030.png",
+            "train/good/038.png",
+            "train/good/146.png",
+            "train/good/071.png",
+            "train/good/080.png",
+            "train/good/199.png",
+            "train/good/116.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/007.png",
+            "train/good/002.png",
+            "train/good/191.png",
+            "train/good/092.png"
+          ],
+          "calibration": [
+            "train/good/040.png",
+            "train/good/089.png",
+            "train/good/035.png",
+            "train/good/115.png",
+            "train/good/217.png",
+            "train/good/125.png",
+            "train/good/030.png",
+            "train/good/213.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/195.png",
+            "train/good/114.png",
+            "train/good/183.png",
+            "train/good/002.png"
+          ],
+          "calibration": [
+            "train/good/212.png",
+            "train/good/098.png",
+            "train/good/130.png",
+            "train/good/079.png",
+            "train/good/060.png",
+            "train/good/075.png",
+            "train/good/094.png",
+            "train/good/093.png"
+          ]
+        }
+      },
+      "inputs_sha256": "e63e9ded82a463b40b1494a06042b2637874fda711feded6d4eb4ceed560c8f5",
+      "thresholds": {
+        "target_11": 0.5714349150657654,
+        "target_22": 0.566007137298584,
+        "target_33": 0.6656799912452698,
+        "original": 0.5230048894882202
+      },
+      "sampled_temp_c": [
+        82.776,
+        81.802,
+        81.802
+      ]
+    }
+  },
+  "screw": {
+    "gpu": {
+      "arch": "x86_64",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "numpy": "1.26.4",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "NVIDIA GeForce RTX 5060",
+      "category": "screw",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/224.png",
+            "train/good/263.png",
+            "train/good/006.png",
+            "train/good/029.png"
+          ],
+          "calibration": [
+            "train/good/112.png",
+            "train/good/230.png",
+            "train/good/032.png",
+            "train/good/159.png",
+            "train/good/082.png",
+            "train/good/281.png",
+            "train/good/280.png",
+            "train/good/030.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/223.png",
+            "train/good/199.png",
+            "train/good/110.png",
+            "train/good/000.png"
+          ],
+          "calibration": [
+            "train/good/135.png",
+            "train/good/075.png",
+            "train/good/166.png",
+            "train/good/286.png",
+            "train/good/316.png",
+            "train/good/313.png",
+            "train/good/186.png",
+            "train/good/147.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/243.png",
+            "train/good/296.png",
+            "train/good/166.png",
+            "train/good/082.png"
+          ],
+          "calibration": [
+            "train/good/130.png",
+            "train/good/125.png",
+            "train/good/233.png",
+            "train/good/319.png",
+            "train/good/298.png",
+            "train/good/061.png",
+            "train/good/199.png",
+            "train/good/121.png"
+          ]
+        }
+      },
+      "inputs_sha256": "b35a77a48e63af22021a320b1fb3952714bdf444aa2efc8f12cc2ae8b4c73bb7",
+      "thresholds": {
+        "target_11": 1.105812430381775,
+        "target_22": 1.0055116415023804,
+        "target_33": 0.9438377618789673,
+        "original": 0.5230042934417725
+      },
+      "sampled_temp_c": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "pi": {
+      "arch": "aarch64",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "numpy": "2.4.6",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "aarch64",
+      "category": "screw",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/224.png",
+            "train/good/263.png",
+            "train/good/006.png",
+            "train/good/029.png"
+          ],
+          "calibration": [
+            "train/good/112.png",
+            "train/good/230.png",
+            "train/good/032.png",
+            "train/good/159.png",
+            "train/good/082.png",
+            "train/good/281.png",
+            "train/good/280.png",
+            "train/good/030.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/223.png",
+            "train/good/199.png",
+            "train/good/110.png",
+            "train/good/000.png"
+          ],
+          "calibration": [
+            "train/good/135.png",
+            "train/good/075.png",
+            "train/good/166.png",
+            "train/good/286.png",
+            "train/good/316.png",
+            "train/good/313.png",
+            "train/good/186.png",
+            "train/good/147.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/243.png",
+            "train/good/296.png",
+            "train/good/166.png",
+            "train/good/082.png"
+          ],
+          "calibration": [
+            "train/good/130.png",
+            "train/good/125.png",
+            "train/good/233.png",
+            "train/good/319.png",
+            "train/good/298.png",
+            "train/good/061.png",
+            "train/good/199.png",
+            "train/good/121.png"
+          ]
+        }
+      },
+      "inputs_sha256": "b35a77a48e63af22021a320b1fb3952714bdf444aa2efc8f12cc2ae8b4c73bb7",
+      "thresholds": {
+        "target_11": 1.1058123111724854,
+        "target_22": 1.0055111646652222,
+        "target_33": 0.9438362717628479,
+        "original": 0.5230048894882202
+      },
+      "sampled_temp_c": [
+        83.263,
+        82.289,
+        82.289,
+        83.75
+      ]
+    }
+  },
+  "capsule": {
+    "gpu": {
+      "arch": "x86_64",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.57.6",
+      "device": "cuda:0",
+      "dtype": "torch.float32",
+      "numpy": "1.26.4",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "NVIDIA GeForce RTX 5060",
+      "category": "capsule",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/069.png",
+            "train/good/182.png",
+            "train/good/161.png",
+            "train/good/190.png"
+          ],
+          "calibration": [
+            "train/good/168.png",
+            "train/good/030.png",
+            "train/good/038.png",
+            "train/good/165.png",
+            "train/good/071.png",
+            "train/good/080.png",
+            "train/good/198.png",
+            "train/good/151.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/007.png",
+            "train/good/002.png",
+            "train/good/191.png",
+            "train/good/218.png"
+          ],
+          "calibration": [
+            "train/good/112.png",
+            "train/good/035.png",
+            "train/good/136.png",
+            "train/good/040.png",
+            "train/good/097.png",
+            "train/good/122.png",
+            "train/good/087.png",
+            "train/good/134.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/123.png",
+            "train/good/179.png",
+            "train/good/060.png",
+            "train/good/002.png"
+          ],
+          "calibration": [
+            "train/good/144.png",
+            "train/good/213.png",
+            "train/good/182.png",
+            "train/good/196.png",
+            "train/good/079.png",
+            "train/good/040.png",
+            "train/good/093.png",
+            "train/good/150.png"
+          ]
+        }
+      },
+      "inputs_sha256": "53cd7de98cbfbae78343c7f2f180fb877571072954be5f35a8f54f7965ee33e2",
+      "thresholds": {
+        "target_11": 0.4630086421966553,
+        "target_22": 0.5289468765258789,
+        "target_33": 0.48397448658943176,
+        "original": 0.5230042934417725
+      },
+      "sampled_temp_c": [
+        null,
+        null,
+        null
+      ]
+    },
+    "pi": {
+      "arch": "aarch64",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.57.6",
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "numpy": "2.4.6",
+      "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+      "backend": "aarch64",
+      "category": "capsule",
+      "source_seed": 11,
+      "splits": {
+        "11": {
+          "fit": [
+            "train/good/069.png",
+            "train/good/182.png",
+            "train/good/161.png",
+            "train/good/190.png"
+          ],
+          "calibration": [
+            "train/good/168.png",
+            "train/good/030.png",
+            "train/good/038.png",
+            "train/good/165.png",
+            "train/good/071.png",
+            "train/good/080.png",
+            "train/good/198.png",
+            "train/good/151.png"
+          ]
+        },
+        "22": {
+          "fit": [
+            "train/good/007.png",
+            "train/good/002.png",
+            "train/good/191.png",
+            "train/good/218.png"
+          ],
+          "calibration": [
+            "train/good/112.png",
+            "train/good/035.png",
+            "train/good/136.png",
+            "train/good/040.png",
+            "train/good/097.png",
+            "train/good/122.png",
+            "train/good/087.png",
+            "train/good/134.png"
+          ]
+        },
+        "33": {
+          "fit": [
+            "train/good/123.png",
+            "train/good/179.png",
+            "train/good/060.png",
+            "train/good/002.png"
+          ],
+          "calibration": [
+            "train/good/144.png",
+            "train/good/213.png",
+            "train/good/182.png",
+            "train/good/196.png",
+            "train/good/079.png",
+            "train/good/040.png",
+            "train/good/093.png",
+            "train/good/150.png"
+          ]
+        }
+      },
+      "inputs_sha256": "53cd7de98cbfbae78343c7f2f180fb877571072954be5f35a8f54f7965ee33e2",
+      "thresholds": {
+        "target_11": 0.46300843358039856,
+        "target_22": 0.5289461612701416,
+        "target_33": 0.4839743673801422,
+        "original": 0.5230048894882202
+      },
+      "sampled_temp_c": [
+        82.776,
+        82.776,
+        83.263
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "arch": "aarch64",
+  "torch": "2.8.0+cpu",
+  "model_sha256": "e2a3a61e6fe3f9dd1936f273f7046a71594b2bce649c0f7c4dc54081a664eed4",
+  "inputs_sha256": "c1afd869257a4c1382139f5e4328929446e888c0cdf2d381e6f8b0d0a414139b",
+  "sampled_temp_c": [
+    59.887,
+    68.653,
+    72.062,
+    74.01,
+    74.984,
+    75.958,
+    77.906,
+    78.393,
+    79.367
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "offsets": [
+    [
+      -6,
+      4
+    ],
+    [
+      4,
+      -5
+    ],
+    [
+      -4,
+      -3
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      -2,
+      6
+    ],
+    [
+      0,
+      -6
+    ],
+    [
+      5,
+      -4
+    ],
+    [
+      -5,
+      0
+    ]
+  ],
+  "stress_sampled_temp_c": [
+    60.374,
+    68.166,
+    71.575,
+    74.01,
+    74.984,
+    75.958,
+    77.419,
+    77.906,
+    79.367
+  ],
+  "stress_frames": 166,
+  "stress_review": 0,
+  "stress_align_ms_p50": 4.3815875,
+  "frames": 249,
+  "review": 0,
+  "align_ms_p50": 4.246825,
+  "align_ms_p95": 4.392201399999999,
+  "extract_ms_p50": 347.096021,
+  "exact_relative_offsets": 166,
+  "shifted_frames": 166,
+  "matched_previous": 498
+}

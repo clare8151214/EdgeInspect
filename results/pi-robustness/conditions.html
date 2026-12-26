@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi 4B｜瓶身誤報與漏檢</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#152f37;font:16px/1.6 system-ui,sans-serif}
+main{max-width:940px;padding:26px 18px;margin:auto}small{font-weight:bold;letter-spacing:.12em;color:#146956}
+h1{font-size:clamp(22px,4vw,32px);margin:3px 0}p,footer{color:#455e66;margin:5px 0 14px}
+section{background:white;border:1px solid #dee5e4;border-radius:14px;padding:18px}
+select{color:inherit;background:white;font:inherit;border:1px solid #9fb6b4;border-radius:7px;padding:5px}
+header,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.legend{justify-content:flex-start;gap:15px;font-size:14px;margin:14px 0}
+i{display:inline-block;margin-right:6px;border-radius:2px;height:12px;width:12px}
+article{display:grid;grid-template-columns:158px 1fr;align-items:center;border-top:1px solid #e4ebea;padding:9px 0}
+.line{display:grid;grid-template-columns:1fr 66px;gap:8px;align-items:center;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.track{height:11px;background:#f1f4f5;border-radius:2px;overflow:hidden}
+.bar{height:100%}.last{font-weight:bold;color:#086650}
+footer{font-size:14px;margin-top:16px}
+@media(max-width:520px){article{grid-template-columns:1fr}main{padding:18px 10px}section{padding:12px}.legend{gap:8px}}
+</style>
+<main>
+<small>EDGEINSPECT　/　RASPBERRY PI 4B</small>
+<h1>光照、模糊與位移對瓶身誤報的影響</h1>
+<p>同一批 20 張正常圖與 63 張瑕疵圖，逐次改變一個條件。下圖比較正常品誤報率，越低越好。</p>
+<section>
+<header><b>正常品誤報率</b><label>抽樣　<select id="seed"><option value="all">三組平均</option><option value="11">seed 11</option><option value="22">seed 22</option><option value="33">seed 33</option></select></label></header>
+<div class="legend"><span><i style="background:#637884"></i>原版</span><span><i style="background:#c5762d"></i>增強擬合</span><span><i style="background:#087660"></i>增強擬合與校準</span></div>
+<div id="rows" aria-live="polite"></div>
+<b id="miss"></b>
+</section>
+<footer>每組使用 4 張正常圖擬合 PCA、另外 8 張校準。增強條件為亮度 ×0.85、×1.15、模糊 σ = 0.9。每個條件都從原圖產生。測試使用 ×0.8、×1.2、σ = 1.2，以及擬合與校準時都未使用的色偏及位移。這是數位模擬，三組共用相同測試圖。校準僅改變決策門檻。資料來自 bottle/metrics.csv 和 bottle/calibration.csv。</footer>
+</main>
+<script>
+const data={"clean": {"11": [[1, 0], [1, 0], [1, 0]], "22": [[4, 0], [4, 0], [3, 0]], "33": [[4, 0], [3, 0], [2, 0]]}, "warm": {"11": [[2, 0], [1, 0], [1, 0]], "22": [[4, 0], [4, 0], [3, 0]], "33": [[6, 0], [4, 0], [3, 0]]}, "shift": {"11": [[5, 0], [5, 0], [4, 0]], "22": [[11, 0], [11, 0], [8, 0]], "33": [[15, 0], [13, 0], [13, 0]]}, "dark": {"11": [[1, 0], [1, 0], [1, 0]], "22": [[3, 0], [3, 0], [2, 0]], "33": [[3, 0], [2, 0], [1, 0]]}, "bright": {"11": [[3, 0], [3, 0], [2, 0]], "22": [[8, 0], [6, 0], [4, 0]], "33": [[11, 0], [7, 0], [3, 0]]}, "blur": {"11": [[7, 0], [5, 0], [5, 0]], "22": [[13, 0], [10, 0], [8, 0]], "33": [[16, 0], [9, 0], [8, 0]]}};
+const colors=["#637884","#c5762d","#087660"], labels=["原版","增強擬合","增強擬合與校準"];
+const select=document.getElementById("seed");
+function render(){
+ const seeds=select.value==="all"?["11","22","33"]:[select.value];
+ let html="",miss=0;
+ for(const [id,title] of Object.entries({clean:"原圖",dark:"亮度 × 0.8",bright:"亮度 × 1.2",blur:"模糊",warm:"偏暖色",shift:"右移 5、下移 3 px"})){
+  html+="<article><strong>"+title+"</strong><div>";
+  for(let i=0;i<3;i++){
+   const fp=seeds.reduce((sum,s)=>sum+data[id][s][i][0],0);
+   const pct=100*fp/(20*seeds.length);
+   miss=Math.max(miss,...seeds.map(s=>data[id][s][i][1]));
+   html+='<div class="line '+(i===2?'last':'')+'" title="'+labels[i]+'"><div class="track"><div class="bar" style="background:'+colors[i]+';width:'+pct+'%"></div></div><span>'+pct.toFixed(1)+'%</span></div>';
+  }
+  html+="</div></article>";
+ }
+ document.getElementById("rows").innerHTML=html;
+ document.getElementById("miss").textContent=miss===0?"三種方法在上述每組測試中都檢出 63/63 張瑕疵。":"單組最多漏檢 "+miss+" 張瑕疵。";
+}
+select.onchange=render;render();
+</script>
+</html>

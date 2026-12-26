@@ -1,0 +1,46 @@
+{
+  "threshold": 0.593110978603363,
+  "images": 83,
+  "defects": 63,
+  "reference": "W4A8 linear layers with FP32 attention, original PCA and threshold",
+  "fp32": {
+    "image_auroc": 1.0,
+    "pixel_auroc_128": 0.98073549409696,
+    "true_positives": 63,
+    "false_positives": 2,
+    "decision_changes": 0,
+    "max_score_change": 0.0,
+    "patch_mae": 0.0,
+    "max_patch_change": 0.0
+  },
+  "qk": {
+    "image_auroc": 1.0,
+    "pixel_auroc_128": 0.9809102375543512,
+    "true_positives": 63,
+    "false_positives": 2,
+    "decision_changes": 0,
+    "max_score_change": 0.017076969146728516,
+    "patch_mae": 0.0047818138264119625,
+    "max_patch_change": 0.0789344385266304
+  },
+  "int8": {
+    "image_auroc": 1.0,
+    "pixel_auroc_128": 0.979797857931908,
+    "true_positives": 63,
+    "false_positives": 3,
+    "decision_changes": 1,
+    "max_score_change": 0.1251910924911499,
+    "patch_mae": 0.0101040443405509,
+    "max_patch_change": 0.255163311958313
+  },
+  "res": {
+    "image_auroc": 1.0,
+    "pixel_auroc_128": 0.9808513330530334,
+    "true_positives": 63,
+    "false_positives": 2,
+    "decision_changes": 0,
+    "max_score_change": 0.017235994338989258,
+    "patch_mae": 0.00493283849209547,
+    "max_patch_change": 0.047581322491168976
+  }
+}

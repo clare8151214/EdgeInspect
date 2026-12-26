@@ -1,0 +1,52 @@
+{
+  "esp32s3_int16": {
+    "image_auroc": null,
+    "pixel_auroc_128": null,
+    "tp": 3,
+    "fp": 11
+  },
+  "desktop_int16_simulation": {
+    "image_auroc": null,
+    "pixel_auroc_128": null,
+    "tp": 3,
+    "fp": 11
+  },
+  "pi_fp32": {
+    "image_auroc": 0.984920634920635,
+    "pixel_auroc_128": 0.9826249913554976,
+    "threshold": 2.5151290893554688
+  },
+  "images": 23,
+  "anomalies": 3,
+  "normals": 20,
+  "complete_test_set": false,
+  "decisions_matching_fp32": 23,
+  "decisions_matching_simulation": 23,
+  "patch_mae_vs_simulation": 6.658657366642728e-05,
+  "patch_max_abs_error_vs_simulation": 0.0008013248443603516,
+  "inference_ms": {
+    "p50": 6684.371,
+    "p95": 6684.893300000001
+  },
+  "cnn_ms": {
+    "p50": 3106.35,
+    "p95": 3106.3698
+  },
+  "head_ms": {
+    "p50": 3563.848,
+    "p95": 3564.3518
+  },
+  "serial_roundtrip_ms": {
+    "p50": 8344.0,
+    "p95": 8360.0
+  },
+  "free_psram_bytes_after_inference_min": 5381912,
+  "application": {
+    "size": 1568128,
+    "sha256": "b929f03fa8c7119c448f33d86f0c4d341deebde54ec48b865db7b55db8aea0ae"
+  },
+  "backbone": {
+    "size": 5598784,
+    "sha256": "7d978058be7d37e511087d96bfe28b99704c5d06c28960d28d5a2600e2cdc384"
+  }
+}

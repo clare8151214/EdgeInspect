@@ -1,0 +1,37 @@
+type,seed,images,pca4_tp,logic4_tp,logic16_tp,logic16_cal64_tp
+empty_bottle,11,12,6,12,12,12
+empty_bottle,22,12,1,0,12,12
+empty_bottle,33,12,2,0,1,8
+misplaced_fruit_icon,11,10,0,8,7,7
+misplaced_fruit_icon,22,10,0,0,8,8
+misplaced_fruit_icon,33,10,0,3,0,8
+misplaced_label_bottom,11,4,0,4,4,4
+misplaced_label_bottom,22,4,0,0,4,4
+misplaced_label_bottom,33,4,0,1,1,4
+misplaced_label_top,11,5,0,5,5,5
+misplaced_label_top,22,5,1,1,5,5
+misplaced_label_top,33,5,0,0,0,5
+missing_bottom_label,11,12,0,12,12,12
+missing_bottom_label,22,12,1,2,12,12
+missing_bottom_label,33,12,2,1,4,12
+missing_bottom_label + missing_top_label,11,12,0,12,12,12
+missing_bottom_label + missing_top_label,22,12,0,4,12,12
+missing_bottom_label + missing_top_label,33,12,0,3,8,12
+missing_fruit_icon,11,5,0,5,5,5
+missing_fruit_icon,22,5,0,0,5,5
+missing_fruit_icon,33,5,0,5,0,5
+missing_top_label,11,12,0,12,12,12
+missing_top_label,22,12,0,4,12,12
+missing_top_label,33,12,0,0,1,12
+swapped_labels,11,12,9,12,12,12
+swapped_labels,22,12,1,4,12,12
+swapped_labels,33,12,3,4,8,12
+wrong_fill_level_not_enough,11,24,1,18,24,24
+wrong_fill_level_not_enough,22,24,3,2,18,15
+wrong_fill_level_not_enough,33,24,3,0,0,13
+wrong_fill_level_too_much,11,12,1,7,9,9
+wrong_fill_level_too_much,22,12,1,2,7,7
+wrong_fill_level_too_much,33,12,2,0,0,1
+wrong_juice_type,11,22,0,22,22,22
+wrong_juice_type,22,22,0,2,22,22
+wrong_juice_type,33,22,3,0,0,22

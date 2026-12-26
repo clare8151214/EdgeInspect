@@ -1,0 +1,204 @@
+{
+  "category": "bottle",
+  "shots": 4,
+  "splits": {
+    "11": {
+      "fit": [
+        "193.png",
+        "182.png",
+        "123.png",
+        "083.png"
+      ],
+      "calibration": [
+        "156.png",
+        "174.png",
+        "192.png",
+        "062.png",
+        "181.png",
+        "160.png",
+        "074.png",
+        "106.png"
+      ]
+    },
+    "22": {
+      "fit": [
+        "091.png",
+        "159.png",
+        "024.png",
+        "040.png"
+      ],
+      "calibration": [
+        "208.png",
+        "083.png",
+        "063.png",
+        "099.png",
+        "189.png",
+        "048.png",
+        "075.png",
+        "128.png"
+      ]
+    },
+    "33": {
+      "fit": [
+        "081.png",
+        "174.png",
+        "040.png",
+        "207.png"
+      ],
+      "calibration": [
+        "002.png",
+        "139.png",
+        "198.png",
+        "136.png",
+        "204.png",
+        "190.png",
+        "031.png",
+        "080.png"
+      ]
+    }
+  },
+  "clean": {
+    "original_qk": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 2,
+      "tn": 18,
+      "image_auroc": 1.0,
+      "threshold": 0.593110978603363,
+      "pixel_auroc_128": 0.9809102375543512
+    },
+    "target_11_fp32": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 2,
+      "tn": 18,
+      "image_auroc": 1.0,
+      "threshold": 0.5914074182510376,
+      "pixel_auroc_128": 0.98068482078772
+    },
+    "target_11_qk": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 2,
+      "tn": 18,
+      "image_auroc": 1.0,
+      "threshold": 0.5914074182510376,
+      "pixel_auroc_128": 0.9808580064338794,
+      "decision_changes": 0
+    },
+    "target_22_fp32": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 2,
+      "tn": 18,
+      "image_auroc": 0.9992063492063492,
+      "threshold": 0.5952720642089844,
+      "pixel_auroc_128": 0.9801335844312622
+    },
+    "target_22_qk": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 2,
+      "tn": 18,
+      "image_auroc": 0.9984126984126984,
+      "threshold": 0.5952720642089844,
+      "pixel_auroc_128": 0.9803213064252688,
+      "decision_changes": 0
+    },
+    "target_33_fp32": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 3,
+      "tn": 17,
+      "image_auroc": 1.0,
+      "threshold": 0.5382527112960815,
+      "pixel_auroc_128": 0.9802670393767593
+    },
+    "target_33_qk": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 3,
+      "tn": 17,
+      "image_auroc": 0.9992063492063492,
+      "threshold": 0.5382527112960815,
+      "pixel_auroc_128": 0.9804738616970116,
+      "decision_changes": 0
+    }
+  },
+  "unused_source_normals": {
+    "original_qk": {
+      "images": 197,
+      "defects": 0,
+      "normals": 197,
+      "tp": 0,
+      "fn": 0,
+      "fp": 8,
+      "tn": 189,
+      "image_auroc": null,
+      "threshold": 0.593110978603363
+    }
+  },
+  "dark": {
+    "original_qk": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 61,
+      "fn": 2,
+      "fp": 0,
+      "tn": 20,
+      "image_auroc": 0.9992063492063492,
+      "threshold": 0.593110978603363,
+      "pixel_auroc_128": 0.9819655477007221
+    }
+  },
+  "bright": {
+    "original_qk": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 4,
+      "tn": 16,
+      "image_auroc": 1.0,
+      "threshold": 0.593110978603363,
+      "pixel_auroc_128": 0.9790217248132298
+    }
+  },
+  "blur": {
+    "original_qk": {
+      "images": 83,
+      "defects": 63,
+      "normals": 20,
+      "tp": 63,
+      "fn": 0,
+      "fp": 7,
+      "tn": 13,
+      "image_auroc": 0.9920634920634921,
+      "threshold": 0.593110978603363,
+      "pixel_auroc_128": 0.9688767903897014
+    }
+  }
+}
