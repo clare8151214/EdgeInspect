@@ -22,6 +22,8 @@ def calibrate(values):
 
 def load_profile(path, category, model_sha256):
     with np.load(path, allow_pickle=False) as f:
+        if "rules" in f:
+            raise ValueError("Use --rule with a shot sweep profile")
         if str(f["category"]) != category or str(f["model_sha256"]) != model_sha256:
             raise ValueError("Reference belongs to a different product or backbone")
         ref = Bank(f["vectors"], f["counts"])

@@ -96,6 +96,8 @@ python -m edgead.server --data data/mvtec-ad --device cpu --threads 4 \
 
 [單張檢測與裁切指引](../experiments/rq3/)使用獨立入口 `python -m experiments.rq3.predict`。依產品與容量選擇 `scores`（全畫面）、`foreground`（使用正常圖的前景範圍）或 `compact`（刪除前景搜尋範圍外的向量）。參考檔只適用於相符的料號、視角與骨幹。啟用前請核對[小瑕疵檢出、定位及正常品誤報](../results/rq3-small-defect/)，目前看板的預設行為維持原樣。
 
+新 [1／2／4-shot 與門檻校準](../results/rq3-shots/) 使用另一批參考檔。單張檢測搭配 `--rule adaptive8` 或 `--rule adaptive64`，另可指定 `--review-disagreement`，將新舊門檻判斷不同的影像交給人工複檢。接收端應先處理 `review=true`，不可將 `anomaly=null` 當作合格。膠囊漏檢率仍高，僅適合研究驗證。[用自己的正常照片建庫](../experiments/rq3/#只用自己的正常圖建庫)
+
 ### 重跑 Pi 的壓縮比較
 
 在 Pi 4B 的 Linux 環境執行，使用 `vcgencmd` 記錄溫度與韌體旗標。每個 shot 以相同的 `bottle` 切分、83 張影像和三組 seed，輪替五個配置的量測順序。每張都從 PNG 解碼到熱圖輸出完成才停止端到端計時。熱圖雜湊涵蓋原尺寸，Pixel AUROC 另用 128×128 格點計算。每個 seed 完成後才發布該組結果。

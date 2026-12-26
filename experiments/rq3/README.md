@@ -66,3 +66,80 @@ python -m experiments.rq3.compact --cache "$W/cache" --foreground "$W/foreground
 ```
 
 [前後數量與逐組核對結果](../../results/rq3-small-defect/compact.csv)可由 `$W/compact/verified.csv` 重建。另可在專案根目錄執行 `python -m unittest discover -s tests -p test_rq3.py` 測試配置預算、搜尋正確性、拼圖邊界、校準與重抽樣。
+
+## 延伸實驗 · 門檻校準與 1／2／4-shot
+
+[完整比較、逐張結果與限制](../../results/rq3-shots/)
+
+**容量分配和門檻校準可以分開選。** 容量分配會改變熱圖。門檻校準保留熱圖，只改判定。依各張影像的殘差調整門檻時，影像之間的異常排序也可能改變。
+
+### 容量怎麼對齊
+
+原版 `cell` 逐格分配至少 1 筆。1-shot 沒有多餘向量可分配，2-shot 若保留一半也只夠每格 1 筆。因此另做 `tile`，將 16×16 特徵圖劃為 64 個不重疊的 2×2 區域。區域不跨螺絲拼圖的接縫。每區至少留 1 筆，故每一格在 3×3 搜尋範圍內一定有可比對的向量。保留向量仍使用原座標。
+
+- 每區有 `4 × shot` 筆候選。依前述代表點和最遠點規則選取。均勻組在 50% 或 75% 預算各區保留 `2 × shot` 或 `3 × shot` 筆。自適應組從每區 1 筆開始，按最大未覆蓋距離分配剩餘額度。1-shot 只能利用同一張圖內的空間差異。
+- 兩種策略的正規化、搜尋、前景表、後處理都相同。每個 shot 使用同一 seed 的前 1、2 或 4 張建庫圖計算特徵和前景表。區分全畫面與前景評分。另跑原 4-shot 的兩個逐格 512 筆配置和完整庫，逐張對照上一輪分數與判定。
+- 建庫圖沒有兼作校準圖。校準另用 8 或 64 張正常圖。將所有 seed 用於建庫和校準的影像排除後，餘下的正常圖只用來驗證誤報。測試集保持原樣。每組的正常圖名可見前次 [screw](../../results/rq3-small-defect/foreground/screw/metadata.json) 和 [capsule](../../results/rq3-small-defect/foreground/capsule/metadata.json) 的 `splits`。
+
+### 門檻怎麼算
+
+令原熱圖分數為 `y`。在有效格取未平滑餘弦殘差的第 90 百分位數，再取平方根得到 `s`，分位數下限為 1e−12。自適應門檻使用 `z = y / s` 校準。推論時只有 `y > 校準上限 × s` 判異常。CLI 顯示的是換回原分數單位後的當張門檻。廣泛的真異常若也提高 `s`，可能被抵銷。固定門檻組直接用 `y`。
+
+| `--rule` | 額外正常圖 | 校準分數 | 單側上限 |
+|---|---:|---|---|
+| legacy8 | 8 | y | 最大值 |
+| log8 | 8 | y | 對數預測上限 |
+| adaptive8 | 8 | z | 對數預測上限 |
+| legacy64 | 64 | y | 由小至大第 61 筆 |
+| conformal64 | 64 | y | 第 62 筆 |
+| adaptive64 | 64 | z | 第 62 筆 |
+
+- 對數預測上限使用 `exp(mean(log z) + t(0.95,7) × sqrt(1+1/8) × std(log z, ddof=1))`，固定組將 z 換成 y。它依賴對數分數近似獨立同分布常態的假設。在連續且可交換的資料中，以 8 張最大值為門檻，新一張超過門檻的機率為 1/9。
+- 有限樣本修正的次序是 `ceil((n+1) × 0.95)`。8 張需要第 9 筆，無法據此給出有限門檻。64 張需要第 62 筆。可交換且事先固定評分函數時，後者的邊際誤報上限為 3/65。這不保證單次建庫的實測誤報，換相機、光照或料號要重驗。本研究曾用校準池比較尺度，不能把理論上限當成獨立的實證保證。
+- `develop` 僅對原 4-shot 前景自適應 512 筆的校準池做尺度探索。將 64 張隨機分成 8 張擬合和 56 張驗證，重複 1,000 次。比較不縮放、80／90／95 分位數搭配 0.5 或 1 次方。以兩產品三組 seed 平均的誤報率對 5% 的絕對偏差選擇尺度。獨立正常驗證集和測試標註均未參與此步驟。
+
+### 只用自己的正常圖建庫
+
+在上述 Pi 環境操作。下例重現螺絲 seed 11，使用 1 張建庫與另外 8 張校準。可按順序傳入自己的正常照片，建庫和校準的檔案內容不可重複。固定料號與取景，先另外保留正常圖和已知瑕疵圖驗證。若產品未對齊或背景不符合條件，避免直接套用前景版。
+
+```bash
+G="$AD/screw/train/good"
+python -m experiments.rq3.fit --category screw --foreground \
+  --fit "$G/224.png" --normals "$G"/{112,230,032,159,082,281,280,030}.png \
+  --out "$W/one-shot-8.npz"
+python -m experiments.rq3.predict --category screw --rule adaptive8 \
+  --reference "$W/one-shot-8.npz" \
+  --image "$AD"/screw/test/{good,scratch_head}/000.png
+```
+
+`--fit` 接受 1、2 或 4 張，`--normals` 接受 8 或 64 張。預設 `--layout tile --policy adaptive --percent 50`。也支援 `uniform` 和 75%，完整庫用 `--policy full --percent 100`。重建原 4-shot 半容量配置用 `--layout cell`。舊參考檔仍搭配 `--calibration`。新參考檔必須指定 `--rule`，只有 8 張校準的檔案不能套用 64 張規則。
+
+單張推論指定 `--rule adaptive8` 或 `--rule adaptive64` 時，可加 `--review-disagreement`。它同時查詢相同校準張數的舊門檻，若兩者判斷不同就回傳 `review=true`、`anomaly=null` 以及兩個門檻，等待人工複檢。兩者同判正常仍有漏檢風險。以下為 Pi 上重播的膠囊案例。
+
+```bash
+python -m experiments.rq3.predict --category capsule --rule adaptive8 --review-disagreement \
+  --reference "$W/runs/capsule/foreground/11-1shot-tile-adaptive-50.npz" \
+  --image "$AD"/capsule/test/crack/{000,001,007}.png
+```
+
+### 重跑跨 shot 比較
+
+用前述 `cache`、`foreground` 及同一模型環境。新的 Pi 測試可直接從 `cache` 跑，`develop` 另需要原版 `foreground` 以重現尺度探索。
+
+```bash
+# Pi 4B，只評估品質，多行程結果不作延遲比較
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m experiments.rq3.holdout --data "$AD" --cache "$W/cache" --out "$W/holdout"
+python -m experiments.rq3.shots --data "$AD" --cache "$W/cache" \
+  --holdout "$W/holdout" --out "$W/runs" --workers 3
+
+# 資料主機，從 Pi 複製 cache、holdout、runs，配置相應的 W 與 AD
+OUT="$W/shot-report"
+python -m experiments.rq3.develop --cache "$W/cache" --foreground "$W/foreground" \
+  --out "$OUT/development.csv"
+python -m experiments.rq3.evaluate_shots --data "$AD" --cache "$W/cache" \
+  --holdout "$W/holdout" --runs "$W/runs" --out "$OUT"
+python -m experiments.rq3.plot_shots "$OUT"
+```
+
+新參考檔位於 `$W/runs/<產品>/<all 或 foreground>/<seed>-<shot>shot-<tile 或 cell>-<策略>-<百分比>.npz`。本次 Pi 已部署的參考檔可從 `~/EdgeInspect/results/local/pi-robustness` 以 `rq3-shots/screw/foreground/11-2shot-tile-adaptive-50.npz` 等路徑載入。

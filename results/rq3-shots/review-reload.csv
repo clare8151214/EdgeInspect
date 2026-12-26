@@ -1,0 +1,4 @@
+profile,category,rule,image,score,threshold,legacy,review,anomaly,label
+11-1shot-tile-adaptive-50,capsule,adaptive8,test/crack/000.png,0.26449304819107056,0.35012007576581217,0.25205570459365845,1,,1
+11-1shot-tile-adaptive-50,capsule,adaptive8,test/crack/001.png,0.513145387172699,0.464573589524914,0.25205570459365845,0,1,1
+11-1shot-tile-adaptive-50,capsule,adaptive8,test/crack/007.png,0.24543501436710358,0.33862666661103263,0.25205570459365845,0,0,1

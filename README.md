@@ -60,7 +60,7 @@ python -m edgead.benchmark --data data/mvtec-ad --suite portable \
 - **E3／E4** 固定解析度與骨幹，改變 PCA rank 或 coreset。紀錄中同時有要求值和實際保留量。
 - **E5** 比較解析度與骨幹。`portable` 著重 DINOv2 Small 與 ResNet18 的解析度比較。`full` 同時加入 DINOv2 Base 與 Wide ResNet50，搭配 `--resolutions 112 168` 可縮短執行時間。
 - **E6** 在 Pi 4B 和 Jetson Thor 上使用 [板端腳本](deployment/run-e6.sh) 量測相同設定。ESP32 燒錄、GPIO 接線及 UART 協定在 [韌體說明](firmware/README.md)。
-- **E7** 局部紋理感知壓縮列為進階研究，可用固定遮罩面積分組分析細小瑕疵的定位品質。
+- **E7** 已在 Pi 4B 比較 1／2／4-shot 的局部記憶庫分配、正常品門檻校準及小瑕疵定位。1-shot 膠囊仍有嚴重漏檢。
 
 `--plan` 顯示實驗矩陣，`--resume` 保留完成的列。預設 Pixel AUROC 用原圖解析度；`--pixel-resolution 128` 用相同的 128×128 評估格點。`--max-test-per-label` 可執行固定的限量子集，輸出會記錄範圍。以預先固定的設定跑實驗，再用相同條件的列比較。
 
@@ -79,7 +79,7 @@ python -m edgead.plot_results --pareto results/local/portable/pareto.json \
 - [實驗與部署報告](REPORT.md)
 - [四類 E1 共 108 組量測](results/e1-four-class/E1-runs.csv) · [E1 批次執行與核對工具](upstream/e1/)
 - [RQ1 的 1／2／4-shot 配對壓縮結果、原始數據與重跑方式](results/rq1-compression/)
-- [RQ3 螺絲與膠囊的小瑕疵保留實驗](results/rq3-small-defect/) · [固定預算的局部記憶庫、Pi 評估與單張推論](experiments/rq3/)
+- [RQ3 自適應門檻與 1／2／4-shot 比較](results/rq3-shots/) · [RQ3 螺絲與膠囊的小瑕疵保留實驗](results/rq3-small-defect/) · [固定預算的局部記憶庫、Pi 評估與單張推論](experiments/rq3/)
 - [Pi 與桌機 CPU 延遲及記憶體](results/e6-bottle-cpu/comparison.csv) · [Pi 壓縮量測及驗證程式](experiments/pi_compression/)
 - [ESP32-S3 獨立執行 PatchCore 的韌體與單張推論](firmware/patchcore_s3/) · [83 張瓶身板端實測](results/esp32s3-patchcore-bottle/) · [FP32 選點與 Pi 精度比較](results/esp32s3-patchcore-guided-bottle/)
 - [ESP32-S3 六層 SubspaceAD 韌體](firmware/subspace_s3/) · [瓶身壓縮比較](results/esp32s3-subspace-bottle/) · [INT8 Attention 與矩陣運算實測](results/esp32s3-subspace-bottle/attention/)

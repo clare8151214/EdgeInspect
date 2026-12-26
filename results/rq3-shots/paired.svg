@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="442" viewBox="0 0 920 442" font-family="sans-serif" fill="#112e42">
+<title>小瑕疵 AUROC 的配對差異與 95% 區間</title>
+<rect width="920" height="442" fill="#fafbfd"/>
+<text x="28" y="36" font-size="21" font-weight="bold">相同容量下，自適應分配能改善小瑕疵辨識嗎？</text>
+<text x="28" y="66" font-size="15">前景評分 · 原始分數 · 小瑕疵 AUROC 差值（百分點）與 95% 配對區間</text>
+<circle cx="661" cy="32" r="6" fill="#006f73"/><text x="673" y="37" font-size="15">保留 50%</text>
+<circle cx="777" cy="32" r="6" fill="#b94c17"/><text x="789" y="37" font-size="15">保留 75%</text>
+<text x="291" y="108" text-anchor="middle" font-weight="bold" font-size="18">螺絲</text>
+<path d="M109.0,124V376" stroke="#d9e2ea"/><text x="109.0" y="398" text-anchor="middle" font-size="14">-12</text>
+<path d="M169.66666666666669,124V376" stroke="#d9e2ea"/><text x="169.66666666666669" y="398" text-anchor="middle" font-size="14">-8</text>
+<path d="M230.33333333333334,124V376" stroke="#d9e2ea"/><text x="230.33333333333334" y="398" text-anchor="middle" font-size="14">-4</text>
+<path d="M291.0,124V376" stroke="#667a8e"/><text x="291.0" y="398" text-anchor="middle" font-size="14">0</text>
+<path d="M351.6666666666667,124V376" stroke="#d9e2ea"/><text x="351.6666666666667" y="398" text-anchor="middle" font-size="14">+4</text>
+<path d="M412.3333333333333,124V376" stroke="#d9e2ea"/><text x="412.3333333333333" y="398" text-anchor="middle" font-size="14">+8</text>
+<path d="M473.0,124V376" stroke="#d9e2ea"/><text x="473.0" y="398" text-anchor="middle" font-size="14">+12</text>
+<text x="26" y="168" font-size="16">1-shot</text>
+<g stroke="#006f73" stroke-width="2"><title>1-shot · 50% · +0.75 [-3.89, +5.41]</title><path d="M232.04420731707316,149H373.0757113821138 M232.04420731707316,144v10 M373.0757113821138,144v10"/><circle cx="302.3672933604336" cy="149" r="5" fill="#006f73"/></g>
+<g stroke="#b94c17" stroke-width="2"><title>1-shot · 75% · +2.34 [-0.05, +4.65]</title><path d="M290.22933604336043,175H361.5157520325203 M290.22933604336043,170v10 M361.5157520325203,170v10"/><circle cx="326.45054200542006" cy="175" r="5" fill="#b94c17"/></g>
+<text x="26" y="253" font-size="16">2-shot</text>
+<g stroke="#006f73" stroke-width="2"><title>2-shot · 50% · +3.37 [-0.93, +7.80]</title><path d="M276.9305661415989,234H409.29691734417344 M276.9305661415989,229v10 M409.29691734417344,229v10"/><circle cx="342.05648712737127" cy="234" r="5" fill="#006f73"/></g>
+<g stroke="#b94c17" stroke-width="2"><title>2-shot · 75% · +0.23 [-1.78, +2.30]</title><path d="M264.02676151761517,260H325.8725440379404 M264.02676151761517,255v10 M325.8725440379404,255v10"/><circle cx="294.467987804878" cy="260" r="5" fill="#b94c17"/></g>
+<text x="26" y="338" font-size="16">4-shot</text>
+<g stroke="#006f73" stroke-width="2"><title>4-shot · 50% · +3.47 [+0.97, +6.00]</title><path d="M305.64261517615176,319H381.9431635331978 M305.64261517615176,314v10 M381.9431635331978,314v10"/><circle cx="343.5978150406504" cy="319" r="5" fill="#006f73"/></g>
+<g stroke="#b94c17" stroke-width="2"><title>4-shot · 75% · +1.28 [+0.08, +2.62]</title><path d="M292.1559959349593,345H330.68919376693765 M292.1559959349593,340v10 M330.68919376693765,340v10"/><circle cx="310.45926490514904" cy="345" r="5" fill="#b94c17"/></g>
+<text x="712" y="108" text-anchor="middle" font-weight="bold" font-size="18">膠囊</text>
+<path d="M530.0,124V376" stroke="#d9e2ea"/><text x="530.0" y="398" text-anchor="middle" font-size="14">-12</text>
+<path d="M590.6666666666666,124V376" stroke="#d9e2ea"/><text x="590.6666666666666" y="398" text-anchor="middle" font-size="14">-8</text>
+<path d="M651.3333333333334,124V376" stroke="#d9e2ea"/><text x="651.3333333333334" y="398" text-anchor="middle" font-size="14">-4</text>
+<path d="M712.0,124V376" stroke="#667a8e"/><text x="712.0" y="398" text-anchor="middle" font-size="14">0</text>
+<path d="M772.6666666666666,124V376" stroke="#d9e2ea"/><text x="772.6666666666666" y="398" text-anchor="middle" font-size="14">+4</text>
+<path d="M833.3333333333334,124V376" stroke="#d9e2ea"/><text x="833.3333333333334" y="398" text-anchor="middle" font-size="14">+8</text>
+<path d="M894.0,124V376" stroke="#d9e2ea"/><text x="894.0" y="398" text-anchor="middle" font-size="14">+12</text>
+<g stroke="#006f73" stroke-width="2"><title>1-shot · 50% · -2.07 [-10.14, +5.83]</title><path d="M558.135265700483,149H800.4460547504025 M558.135265700483,144v10 M800.4460547504025,144v10"/><circle cx="680.5990338164252" cy="149" r="5" fill="#006f73"/></g>
+<g stroke="#b94c17" stroke-width="2"><title>1-shot · 75% · -1.83 [-4.45, +0.79]</title><path d="M644.4748389694042,175H724.0370370370371 M644.4748389694042,170v10 M724.0370370370371,170v10"/><circle cx="684.2624798711755" cy="175" r="5" fill="#b94c17"/></g>
+<g stroke="#006f73" stroke-width="2"><title>2-shot · 50% · +2.90 [-0.10, +6.31]</title><path d="M710.4299516908212,234H807.7729468599034 M710.4299516908212,229v10 M807.7729468599034,229v10"/><circle cx="755.9613526570048" cy="234" r="5" fill="#006f73"/></g>
+<g stroke="#b94c17" stroke-width="2"><title>2-shot · 75% · +1.17 [-0.52, +3.21]</title><path d="M704.1497584541063,260H760.671497584541 M704.1497584541063,255v10 M760.671497584541,255v10"/><circle cx="729.7938808373591" cy="260" r="5" fill="#b94c17"/></g>
+<g stroke="#006f73" stroke-width="2"><title>4-shot · 50% · +3.07 [+0.93, +5.49]</title><path d="M726.1304347826087,319H795.2125603864735 M726.1304347826087,314v10 M795.2125603864735,314v10"/><circle cx="758.5780998389694" cy="319" r="5" fill="#006f73"/></g>
+<g stroke="#b94c17" stroke-width="2"><title>4-shot · 75% · +0.72 [-0.14, +1.79]</title><path d="M709.9066022544283,345H739.2141706924316 M709.9066022544283,340v10 M739.2141706924316,340v10"/><circle cx="722.9903381642512" cy="345" r="5" fill="#b94c17"/></g>
+<text x="460" y="428" text-anchor="middle" font-size="15">負值偏向均勻分配　·　跨越 0 表示差異仍不確定　·　正值偏向自適應分配</text></svg>
